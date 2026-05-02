@@ -116,3 +116,21 @@ Stage Summary:
 - Parent-facing dashboard with progress monitoring
 - Visual progress representation with charts
 - Read-only access except for messaging
+
+---
+Task ID: FIX-INPUT-BUG
+Agent: Bug Fix Agent
+Task: Fix critical React input bug where fields only accept one character
+
+Work Log:
+- Identified root cause: inner component definitions inside parent components cause React to unmount/remount on re-render, losing input focus
+- Replaced `useAppStore()` destructuring with individual selectors in all 3 dashboard files to prevent unnecessary re-renders from unrelated store changes
+- AdminDashboard.tsx: Converted 6 inner `function` components (OverviewTab, UsersTab, ClassesTab, StudentsTab, RequestsTab, MessagesTab) to render functions (renderOverview, renderUsers, etc.) and changed `<Component />` calls to `{renderFunction()}` calls
+- ProfDashboard.tsx: Converted `SidebarContent` arrow component to `renderSidebar` render function and changed `<SidebarContent />` to `{renderSidebar()}`
+- ParentDashboard.tsx: Converted 5 inner components (SidebarContent, OverviewTab, QuranProgressTab, AttendanceTab, MessagesTab) to render functions and updated all usages
+- All StudentQuranDetail, StudentAttendanceDetail, StudentNotesDetail in ProfDashboard were already defined outside the component, so no fix needed there
+- Verified with `bun run lint` - no errors
+
+Stage Summary:
+- Input fields now work correctly because: (1) individual selectors prevent re-renders from unrelated store changes, (2) render functions (not component definitions) prevent unmount/remount cycles that lose focus
+- No visual or functional changes - only architectural improvements

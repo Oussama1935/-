@@ -156,16 +156,14 @@ const NAV_ITEMS: NavItem[] = [
 
 // ===== MAIN COMPONENT =====
 export function ProfDashboard() {
-  const {
-    genderSystem,
-    currentUser,
-    profTab,
-    setProfTab,
-    logout,
-    setCurrentView,
-    sidebarOpen,
-    setSidebarOpen,
-  } = useAppStore();
+  const genderSystem = useAppStore((s) => s.genderSystem);
+  const currentUser = useAppStore((s) => s.currentUser);
+  const profTab = useAppStore((s) => s.profTab);
+  const setProfTab = useAppStore((s) => s.setProfTab);
+  const logout = useAppStore((s) => s.logout);
+  const setCurrentView = useAppStore((s) => s.setCurrentView);
+  const sidebarOpen = useAppStore((s) => s.sidebarOpen);
+  const setSidebarOpen = useAppStore((s) => s.setSidebarOpen);
 
   // Accent colors
   const accent = genderSystem === 'hommes' ? 'emerald' : 'violet';
@@ -474,7 +472,7 @@ export function ProfDashboard() {
   };
 
   // ===== SIDEBAR =====
-  const SidebarContent = () => (
+  const renderSidebar = () => (
     <div className="flex flex-col h-full">
       {/* Logo */}
       <div className="p-4 border-b">
@@ -1736,7 +1734,7 @@ export function ProfDashboard() {
     <div className="min-h-screen flex bg-background" dir="rtl">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 border-l bg-card">
-        <SidebarContent />
+        {renderSidebar()}
       </aside>
 
       {/* Mobile Sidebar */}
@@ -1745,7 +1743,7 @@ export function ProfDashboard() {
           <SheetHeader className="sr-only">
             <SheetTitle>القائمة</SheetTitle>
           </SheetHeader>
-          <SidebarContent />
+          {renderSidebar()}
         </SheetContent>
       </Sheet>
 

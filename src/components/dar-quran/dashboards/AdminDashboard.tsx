@@ -127,12 +127,28 @@ const attendanceChartConfig: ChartConfig = {
 //  MAIN COMPONENT
 // ═══════════════════════════════════════════════════════════════════════
 export function AdminDashboard() {
-  const {
-    currentUser, genderSystem, adminTab, setAdminTab, logout,
-    users, students, classes, signupRequests, messages, notifications, stats,
-    setUsers, setStudents, setClasses, setSignupRequests, setMessages,
-    setNotifications, setStats, setIsLoading, sidebarOpen, setSidebarOpen,
-  } = useAppStore();
+  const currentUser = useAppStore((s) => s.currentUser);
+  const genderSystem = useAppStore((s) => s.genderSystem);
+  const adminTab = useAppStore((s) => s.adminTab);
+  const setAdminTab = useAppStore((s) => s.setAdminTab);
+  const logout = useAppStore((s) => s.logout);
+  const users = useAppStore((s) => s.users);
+  const students = useAppStore((s) => s.students);
+  const classes = useAppStore((s) => s.classes);
+  const signupRequests = useAppStore((s) => s.signupRequests);
+  const messages = useAppStore((s) => s.messages);
+  const notifications = useAppStore((s) => s.notifications);
+  const stats = useAppStore((s) => s.stats);
+  const setUsers = useAppStore((s) => s.setUsers);
+  const setStudents = useAppStore((s) => s.setStudents);
+  const setClasses = useAppStore((s) => s.setClasses);
+  const setSignupRequests = useAppStore((s) => s.setSignupRequests);
+  const setMessages = useAppStore((s) => s.setMessages);
+  const setNotifications = useAppStore((s) => s.setNotifications);
+  const setStats = useAppStore((s) => s.setStats);
+  const setIsLoading = useAppStore((s) => s.setIsLoading);
+  const sidebarOpen = useAppStore((s) => s.sidebarOpen);
+  const setSidebarOpen = useAppStore((s) => s.setSidebarOpen);
 
   const a = accent(genderSystem);
 
@@ -450,18 +466,18 @@ export function AdminDashboard() {
   // ─── Render tab ────────────────────────────────────────────────
   const renderTab = () => {
     switch (adminTab) {
-      case 'overview': return <OverviewTab />;
-      case 'users': return <UsersTab />;
-      case 'classes': return <ClassesTab />;
-      case 'students': return <StudentsTab />;
-      case 'requests': return <RequestsTab />;
-      case 'messages': return <MessagesTab />;
-      default: return <OverviewTab />;
+      case 'overview': return renderOverview();
+      case 'users': return renderUsers();
+      case 'classes': return renderClasses();
+      case 'students': return renderStudents();
+      case 'requests': return renderRequests();
+      case 'messages': return renderMessages();
+      default: return renderOverview();
     }
   };
 
   // ═══ OVERVIEW TAB ═══════════════════════════════════════════════
-  function OverviewTab() {
+  const renderOverview = () => {
     const statCards = [
       {
         title: 'إجمالي الطلبة',
@@ -599,7 +615,7 @@ export function AdminDashboard() {
   }
 
   // ═══ USERS TAB ═══════════════════════════════════════════════════
-  function UsersTab() {
+  const renderUsers = () => {
     return (
       <div className="space-y-4">
         {/* Top bar */}
@@ -783,7 +799,7 @@ export function AdminDashboard() {
   }
 
   // ═══ CLASSES TAB ═════════════════════════════════════════════════
-  function ClassesTab() {
+  const renderClasses = () => {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
@@ -886,7 +902,7 @@ export function AdminDashboard() {
   }
 
   // ═══ STUDENTS TAB ════════════════════════════════════════════════
-  function StudentsTab() {
+  const renderStudents = () => {
     return (
       <div className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -1012,7 +1028,7 @@ export function AdminDashboard() {
   }
 
   // ═══ REQUESTS TAB ════════════════════════════════════════════════
-  function RequestsTab() {
+  const renderRequests = () => {
     const pendingRequests = signupRequests.filter(r => r.status === 'pending');
     const otherRequests = signupRequests.filter(r => r.status !== 'pending');
 
@@ -1134,7 +1150,7 @@ export function AdminDashboard() {
   }
 
   // ═══ MESSAGES TAB ════════════════════════════════════════════════
-  function MessagesTab() {
+  const renderMessages = () => {
     return (
       <div className="space-y-4">
         <h2 className="text-lg font-semibold">الرسائل</h2>

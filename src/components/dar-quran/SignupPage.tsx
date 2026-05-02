@@ -21,7 +21,8 @@ const fadeInUp = {
 };
 
 export function SignupPage() {
-  const { genderSystem, setCurrentView } = useAppStore();
+  const genderSystem = useAppStore((s) => s.genderSystem);
+  const setCurrentView = useAppStore((s) => s.setCurrentView);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

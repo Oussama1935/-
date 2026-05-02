@@ -200,14 +200,12 @@ function formatDateShort(dateStr: string) {
 
 // ─── Main Component ────────────────────────────────────────────
 export function ParentDashboard() {
-  const {
-    currentUser,
-    genderSystem,
-    parentTab,
-    setParentTab,
-    logout,
-    setStudents,
-  } = useAppStore();
+  const currentUser = useAppStore((s) => s.currentUser);
+  const genderSystem = useAppStore((s) => s.genderSystem);
+  const parentTab = useAppStore((s) => s.parentTab);
+  const setParentTab = useAppStore((s) => s.setParentTab);
+  const logout = useAppStore((s) => s.logout);
+  const setStudents = useAppStore((s) => s.setStudents);
 
   const accent = ACCENT[genderSystem];
 
@@ -455,7 +453,7 @@ export function ParentDashboard() {
   };
 
   // ─── Sidebar Content ─────────────────────────────────────
-  const SidebarContent = () => (
+  const renderSidebar = () => (
     <div className="flex flex-col h-full" dir="rtl">
       {/* Logo / Brand */}
       <div className="p-6">
@@ -521,7 +519,7 @@ export function ParentDashboard() {
   );
 
   // ─── Overview Tab ─────────────────────────────────────────
-  const OverviewTab = () => (
+  const renderOverview = () => (
     <div className="space-y-6" dir="rtl">
       {/* Welcome */}
       <div>
@@ -665,7 +663,7 @@ export function ParentDashboard() {
   );
 
   // ─── Quran Progress Tab ──────────────────────────────────
-  const QuranProgressTab = () => (
+  const renderQuranProgress = () => (
     <div className="space-y-6" dir="rtl">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
@@ -848,7 +846,7 @@ export function ParentDashboard() {
   );
 
   // ─── Attendance Tab ──────────────────────────────────────
-  const AttendanceTab = () => {
+  const renderAttendance = () => {
     const dayNames = ['أحد', 'اثن', 'ثلث', 'أربع', 'خمي', 'جمع', 'سبت'];
     const { days, startDow } = attendanceCalendarData;
 
@@ -1085,7 +1083,7 @@ export function ParentDashboard() {
   };
 
   // ─── Messages Tab ────────────────────────────────────────
-  const MessagesTab = () => (
+  const renderMessages = () => (
     <div className="space-y-4 h-full" dir="rtl">
       <div>
         <h2 className="text-2xl font-bold flex items-center gap-2">
@@ -1252,15 +1250,15 @@ export function ParentDashboard() {
   const renderTabContent = () => {
     switch (parentTab) {
       case 'overview':
-        return <OverviewTab />;
+        return renderOverview();
       case 'progress':
-        return <QuranProgressTab />;
+        return renderQuranProgress();
       case 'attendance':
-        return <AttendanceTab />;
+        return renderAttendance();
       case 'messages':
-        return <MessagesTab />;
+        return renderMessages();
       default:
-        return <OverviewTab />;
+        return renderOverview();
     }
   };
 
@@ -1283,7 +1281,7 @@ export function ParentDashboard() {
     <div className="min-h-screen bg-background" dir="rtl">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:right-0 lg:flex lg:w-64 lg:flex-col border-l bg-card z-30">
-        <SidebarContent />
+        {renderSidebar()}
       </aside>
 
       {/* Mobile Sidebar Sheet */}
@@ -1292,7 +1290,7 @@ export function ParentDashboard() {
           <SheetHeader className="sr-only">
             <SheetTitle>القائمة</SheetTitle>
           </SheetHeader>
-          <SidebarContent />
+          {renderSidebar()}
         </SheetContent>
       </Sheet>
 

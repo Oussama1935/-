@@ -16,7 +16,11 @@ const fadeInUp = {
 };
 
 export function PendingPage() {
-  const { genderSystem, currentUser, setCurrentView, login, setCurrentUser } = useAppStore();
+  const genderSystem = useAppStore((s) => s.genderSystem);
+  const currentUser = useAppStore((s) => s.currentUser);
+  const setCurrentView = useAppStore((s) => s.setCurrentView);
+  const login = useAppStore((s) => s.login);
+  const setCurrentUser = useAppStore((s) => s.setCurrentUser);
   const [checking, setChecking] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 

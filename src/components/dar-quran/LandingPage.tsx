@@ -25,7 +25,8 @@ const stagger = {
 };
 
 export function LandingPage() {
-  const { setGenderSystem, setCurrentView } = useAppStore();
+  const setGenderSystem = useAppStore((s) => s.setGenderSystem);
+  const setCurrentView = useAppStore((s) => s.setCurrentView);
   const [seeding, setSeeding] = useState(false);
 
   const handleSelectPlatform = (system: GenderSystem) => {
